@@ -1,41 +1,51 @@
 // services/studentService.js
 // תפקיד: לוגיקה עסקית של סטודנטים — ולידציה וכללי עסקים
-// כל פונקציה מחזירה Promise; שגיאות עולות ל-Controller דרך ה-catch
+// כל פונקציה מחזירה Promise; שגיאות נרשמות בלוג וזורמות ל-Controller דרך ה-catch
 
 const studentData = require('../data/students');
 const { NotFoundError, ValidationError } = require('../utils/errors');
 
-function getAllStudents() {
-  return studentData.getAll();
+async function getAllStudents() {
+  return await studentData.getAll();
 }
 
-function getStudentById(id) {
-  return studentData.getById(id).then((student) => {
+async function getStudentById(id) {
+  try {
+    const student = await studentData.getById(id);
     if (!student) {
       throw new NotFoundError('Student not found');
     }
     return student;
-  });
+  } catch (err) {
+    console.error(err);
+    throw err;
+  }
 }
 
-function createStudent({ name, age }) {
-  if (!name || name.trim().length === 0) {
-    throw new ValidationError('Name is required');
+async function createStudent({ name, age }) {
+  try {
+    if (!name || name.trim().length === 0) {
+      throw new ValidationError('Name is required');
+    }
+    if (age === undefined || age === null) {
+      throw new ValidationError('Age is required');
+    }
+    if (typeof age !== 'number' || age < 1 || age > 120) {
+      throw new ValidationError('Age must be a number between 1 and 120');
+    }
+    return await studentData.create({
+      name: name.trim(),
+      age
+    });
+  } catch (err) {
+    console.error(err);
+    throw err;
   }
-  if (age === undefined || age === null) {
-    throw new ValidationError('Age is required');
-  }
-  if (typeof age !== 'number' || age < 1 || age > 120) {
-    throw new ValidationError('Age must be a number between 1 and 120');
-  }
-  return studentData.create({
-    name: name.trim(),
-    age
-  });
 }
 
-function updateStudent(id, { name, age }) {
-  return studentData.getById(id).then((student) => {
+async function updateStudent(id, { name, age }) {
+  try {
+    const student = await studentData.getById(id);
     if (!student) {
       throw new NotFoundError('Student not found');
     }
@@ -47,20 +57,27 @@ function updateStudent(id, { name, age }) {
         throw new ValidationError('Age must be a number between 1 and 120');
       }
     }
-    return studentData.update(id, {
+    return await studentData.update(id, {
       name: name ? name.trim() : undefined,
       age: age !== undefined ? age : undefined
     });
-  });
+  } catch (err) {
+    console.error(err);
+    throw err;
+  }
 }
 
-function deleteStudent(id) {
-  return studentData.getById(id).then((student) => {
+async function deleteStudent(id) {
+  try {
+    const student = await studentData.getById(id);
     if (!student) {
       throw new NotFoundError('Student not found');
     }
-    return studentData.remove(id);
-  });
+    return await studentData.remove(id);
+  } catch (err) {
+    console.error(err);
+    throw err;
+  }
 }
 
 module.exports = { getAllStudents, getStudentById, createStudent, updateStudent, deleteStudent };

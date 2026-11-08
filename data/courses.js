@@ -7,14 +7,13 @@ const { createFileStore } = require('./fileStore');
 const store = createFileStore('courses.json', 41);
 const { readAll, writeAll, allocateId } = store;
 
-function getAll() {
-  return readAll();
+async function getAll() {
+  return await readAll();
 }
 
-function getById(id) {
-  return readAll().then((courses) =>
-    courses.find((course) => course.id === parseInt(id))
-  );
+async function getById(id) {
+  const courses = await readAll();
+  return courses.find((course) => course.id === parseInt(id));
 }
 
 async function create({ name, description }) {

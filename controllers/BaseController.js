@@ -1,6 +1,6 @@
 // controllers/BaseController.js
 // תפקיד: עזר משותף לכל ה-controllers — מיפוי שגיאות ושליחת תגובת שגיאה
-// ה-then וה-catch יושבים בכל controller בנפרד, כפי שנדרש במשימה
+// ה-try/catch יושבים בכל controller בנפרד, כפי שנדרש במשימה
 
 const {
   AppError,

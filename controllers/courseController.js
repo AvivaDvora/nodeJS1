@@ -1,58 +1,65 @@
 // controllers/courseController.js
 // תפקיד: תרגום בין HTTP ללוגיקה עסקית של קורסים
-// כל פונקציה מקבלת Promise מה-service, מטפלת בו ב-then ומחזירה ללקוח,
+// כל פונקציה ממתינה ל-Promise מה-service עם await, ומחזירה ללקוח,
 // ותמיד מסתיימת ב-catch שמחזיר 500 — כדי שהשרת לא יקרוס
+// ה-try עוטף רק את הקריאה ל-service; שליחת התגובה נעשית רק בנתיב ההצלחה
 
 const courseService = require('../services/courseService');
 const BaseController = require('./BaseController');
 
-function getAll(req, res) {
-  courseService.getAllCourses()
-    .then((courses) => {
-      res.json({ success: true, data: courses });
-    })
-    .catch((err) => BaseController.sendError(res, err));
-}
-
-function getById(req, res) {
-  courseService.getCourseById(req.params.id)
-    .then((course) => {
-      res.json({ success: true, data: course });
-    })
-    .catch((err) => BaseController.sendError(res, err));
-}
-
-function create(req, res) {
+async function getAll(req, res) {
+  let courses;
   try {
-    courseService.createCourse(req.body)
-      .then((newCourse) => {
-        res.status(201).json({ success: true, data: newCourse });
-      })
-      .catch((err) => BaseController.sendError(res, err));
+    courses = await courseService.getAllCourses();
   } catch (err) {
-    // שגיאת ולידציה סינכרונית — נזרקת לפני שה-Promise נוצר
-    BaseController.sendError(res, err);
+    console.error(err);
+    return BaseController.sendError(res, err);
   }
+  res.json({ success: true, data: courses });
 }
 
-function update(req, res) {
+async function getById(req, res) {
+  let course;
   try {
-    courseService.updateCourse(req.params.id, req.body)
-      .then((course) => {
-        res.json({ success: true, data: course });
-      })
-      .catch((err) => BaseController.sendError(res, err));
+    course = await courseService.getCourseById(req.params.id);
   } catch (err) {
-    BaseController.sendError(res, err);
+    console.error(err);
+    return BaseController.sendError(res, err);
   }
+  res.json({ success: true, data: course });
 }
 
-function remove(req, res) {
-  courseService.deleteCourse(req.params.id)
-    .then(() => {
-      res.json({ success: true, data: { message: 'Deleted successfully' } });
-    })
-    .catch((err) => BaseController.sendError(res, err));
+async function create(req, res) {
+  let newCourse;
+  try {
+    newCourse = await courseService.createCourse(req.body);
+  } catch (err) {
+    // תופס גם שגיאת ולידציה סינכרונית וגם דחייה של ה-Service
+    console.error(err);
+    return BaseController.sendError(res, err);
+  }
+  res.status(201).json({ success: true, data: newCourse });
+}
+
+async function update(req, res) {
+  let course;
+  try {
+    course = await courseService.updateCourse(req.params.id, req.body);
+  } catch (err) {
+    console.error(err);
+    return BaseController.sendError(res, err);
+  }
+  res.json({ success: true, data: course });
+}
+
+async function remove(req, res) {
+  try {
+    await courseService.deleteCourse(req.params.id);
+  } catch (err) {
+    console.error(err);
+    return BaseController.sendError(res, err);
+  }
+  res.json({ success: true, data: { message: 'Deleted successfully' } });
 }
 
 module.exports = { getAll, getById, create, update, remove };

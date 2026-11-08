@@ -7,26 +7,23 @@ const { createFileStore } = require('./fileStore');
 const store = createFileStore('enrollment.json', 11);
 const { readAll, writeAll, allocateId } = store;
 
-function getAll() {
-  return readAll();
+async function getAll() {
+  return await readAll();
 }
 
-function getById(id) {
-  return readAll().then((enrollments) =>
-    enrollments.find((enroll) => enroll.id === parseInt(id))
-  );
+async function getById(id) {
+  const enrollments = await readAll();
+  return enrollments.find((enroll) => enroll.id === parseInt(id));
 }
 
-function getByStudentId(studentId) {
-  return readAll().then((enrollments) =>
-    enrollments.filter((enroll) => enroll.studentId === parseInt(studentId))
-  );
+async function getByStudentId(studentId) {
+  const enrollments = await readAll();
+  return enrollments.filter((enroll) => enroll.studentId === parseInt(studentId));
 }
 
-function getByCourseId(courseId) {
-  return readAll().then((enrollments) =>
-    enrollments.filter((enroll) => enroll.courseId === parseInt(courseId))
-  );
+async function getByCourseId(courseId) {
+  const enrollments = await readAll();
+  return enrollments.filter((enroll) => enroll.courseId === parseInt(courseId));
 }
 
 async function create({ studentId, courseId }) {

@@ -1,38 +1,48 @@
 // services/courseService.js
 // תפקיד: לוגיקה עסקית של קורסים — ולידציה וכללי עסקים
-// כל פונקציה מחזירה Promise; שגיאות עולות ל-Controller דרך ה-catch
+// כל פונקציה מחזירה Promise; שגיאות נרשמות בלוג וזורמות ל-Controller דרך ה-catch
 
 const courseData = require('../data/courses');
 const { NotFoundError, ValidationError } = require('../utils/errors');
 
-function getAllCourses() {
-  return courseData.getAll();
+async function getAllCourses() {
+  return await courseData.getAll();
 }
 
-function getCourseById(id) {
-  return courseData.getById(id).then((course) => {
+async function getCourseById(id) {
+  try {
+    const course = await courseData.getById(id);
     if (!course) {
       throw new NotFoundError('Course not found');
     }
     return course;
-  });
+  } catch (err) {
+    console.error(err);
+    throw err;
+  }
 }
 
-function createCourse({ name, description }) {
-  if (!name || name.trim().length === 0) {
-    throw new ValidationError('Name is required');
+async function createCourse({ name, description }) {
+  try {
+    if (!name || name.trim().length === 0) {
+      throw new ValidationError('Name is required');
+    }
+    if (!description || description.trim().length === 0) {
+      throw new ValidationError('Description is required');
+    }
+    return await courseData.create({
+      name: name.trim(),
+      description: description.trim()
+    });
+  } catch (err) {
+    console.error(err);
+    throw err;
   }
-  if (!description || description.trim().length === 0) {
-    throw new ValidationError('Description is required');
-  }
-  return courseData.create({
-    name: name.trim(),
-    description: description.trim()
-  });
 }
 
-function updateCourse(id, { name, description }) {
-  return courseData.getById(id).then((course) => {
+async function updateCourse(id, { name, description }) {
+  try {
+    const course = await courseData.getById(id);
     if (!course) {
       throw new NotFoundError('Course not found');
     }
@@ -42,20 +52,27 @@ function updateCourse(id, { name, description }) {
     if (description !== undefined && description.trim().length === 0) {
       throw new ValidationError('Description cannot be empty');
     }
-    return courseData.update(id, {
+    return await courseData.update(id, {
       name: name ? name.trim() : undefined,
       description: description ? description.trim() : undefined
     });
-  });
+  } catch (err) {
+    console.error(err);
+    throw err;
+  }
 }
 
-function deleteCourse(id) {
-  return courseData.getById(id).then((course) => {
+async function deleteCourse(id) {
+  try {
+    const course = await courseData.getById(id);
     if (!course) {
       throw new NotFoundError('Course not found');
     }
-    return courseData.remove(id);
-  });
+    return await courseData.remove(id);
+  } catch (err) {
+    console.error(err);
+    throw err;
+  }
 }
 
 module.exports = { getAllCourses, getCourseById, createCourse, updateCourse, deleteCourse };
