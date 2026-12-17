@@ -5,7 +5,26 @@
 const enrollmentData = require('../data/enrollment');
 const studentData = require('../data/students');
 const courseData = require('../data/courses');
-const { NotFoundError, ValidationError, DuplicateError } = require('../utils/errors');
+const { AppError, NotFoundError, ValidationError, DuplicateError } = require('../utils/errors');
+
+// קורס מלא — 409 Conflict: הבקשה תקינה אך מתנגשת במצב הנוכחי של המשאב
+class CourseFullError extends AppError {
+  constructor(message = 'Course is full') {
+    super(message, 409);
+  }
+}
+
+// זורק שגיאה אם מספר הנרשמים בקורס הגיע לקיבולת.
+// קיבולת חסרה או לא תקינה = אין הגבלה, כדי לא לחסום קורסים ישנים בלי השדה
+async function assertCourseHasRoom(course) {
+  if (!Number.isInteger(course.capacity)) return;
+  const coursesEnrollments = await enrollmentData.getByCourseId(course.id);
+  if (coursesEnrollments.length >= course.capacity) {
+    throw new CourseFullError(
+      `Course is full (capacity: ${course.capacity})`
+    );
+  }
+}
 
 async function getAllEnrollments() {
   return await enrollmentData.getAll();
@@ -53,6 +72,10 @@ async function createEnrollment({ studentId, courseId }) {
       throw new DuplicateError('Student is already enrolled in this course');
     }
 
+    // בדיקת מקום — אחרי בדיקת הכפילות, כדי שסטודנט שכבר רשום יקבל
+    // Duplicate ולא Course full
+    await assertCourseHasRoom(course);
+
     return await enrollmentData.create({ studentId, courseId });
   } catch (err) {
     console.error(err);
@@ -95,6 +118,11 @@ async function updateEnrollment(id, { studentId, courseId }) {
       throw new DuplicateError('Student is already enrolled in this course');
     }
 
+    // בדיקת מקום רק כשעוברים *לקורס אחר*; עדכון בתוך אותו קורס אינו צורך מקום
+    if (courseId !== undefined && cid !== enrollment.courseId) {
+      await assertCourseHasRoom(course);
+    }
+
     return await enrollmentData.update(id, { studentId, courseId });
   } catch (err) {
     console.error(err);
@@ -115,4 +143,4 @@ async function deleteEnrollment(id) {
   }
 }
 
-module.exports = { getAllEnrollments, getEnrollmentById, createEnrollment, updateEnrollment, deleteEnrollment };
+module.exports = { getAllEnrollments, getEnrollmentById, createEnrollment, updateEnrollment, deleteEnrollment, CourseFullError };

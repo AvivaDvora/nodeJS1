@@ -16,24 +16,28 @@ async function getById(id) {
   return courses.find((course) => course.id === parseInt(id));
 }
 
-async function create({ name, description }) {
+async function create({ name, description, instructor, capacity }) {
   const courses = await readAll();
   const newCourse = {
     id: allocateId(courses),
     name,
-    description
+    description,
+    instructor,
+    capacity
   };
   courses.push(newCourse);
   await writeAll(courses);
   return newCourse;
 }
 
-async function update(id, { name, description }) {
+async function update(id, { name, description, instructor, capacity }) {
   const courses = await readAll();
   const course = courses.find((course) => course.id === parseInt(id));
   if (!course) return null;
   if (name !== undefined) course.name = name;
   if (description !== undefined) course.description = description;
+  if (instructor !== undefined) course.instructor = instructor;
+  if (capacity !== undefined) course.capacity = capacity;
   await writeAll(courses);
   return course;
 }

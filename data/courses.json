@@ -2,201 +2,288 @@
   {
     "id": 1,
     "name": "HTML",
-    "description": "HyperText Markup Language"
+    "description": "HyperText Markup Language",
+    "instructor": "שם מלא 1",
+    "capacity": 20
   },
   {
     "id": 2,
     "name": "CSS",
-    "description": "Cascading Style Sheets"
+    "description": "Cascading Style Sheets",
+    "instructor": "שם מלא 2",
+    "capacity": 25
   },
   {
     "id": 3,
     "name": "JavaScript",
-    "description": "Programming Language for Web Development"
+    "description": "Programming Language for Web Development",
+    "instructor": "שם מלא 3",
+    "capacity": 30
   },
   {
     "id": 4,
     "name": "Node.js",
-    "description": "JavaScript Runtime Environment"
+    "description": "JavaScript Runtime Environment",
+    "instructor": "שם מלא 4",
+    "capacity": 35
   },
   {
     "id": 5,
     "name": "React",
-    "description": "JavaScript Library for Building User Interfaces"
+    "description": "JavaScript Library for Building User Interfaces",
+    "instructor": "שם מלא 5",
+    "capacity": 40
   },
   {
     "id": 6,
     "name": "Express.js",
-    "description": "Web Application Framework for Node.js"
+    "description": "Web Application Framework for Node.js",
+    "instructor": "שם מלא 6",
+    "capacity": 45
   },
   {
     "id": 7,
     "name": "MongoDB",
-    "description": "NoSQL Database for Storing Data"
+    "description": "NoSQL Database for Storing Data",
+    "instructor": "שם מלא 7",
+    "capacity": 20
   },
   {
     "id": 8,
     "name": "Git",
-    "description": "Version Control System for Tracking Changes in Code"
+    "description": "Version Control System for Tracking Changes in Code",
+    "instructor": "שם מלא 8",
+    "capacity": 25
   },
   {
     "id": 9,
     "name": "GitHub",
-    "description": "Web-based Platform for Hosting and Collaborating on Git Repositories"
+    "description": "Web-based Platform for Hosting and Collaborating on Git Repositories",
+    "instructor": "שם מלא 9",
+    "capacity": 30
   },
   {
     "id": 10,
     "name": "TypeScript",
-    "description": "Superset of JavaScript that Adds Static Typing"
+    "description": "Superset of JavaScript that Adds Static Typing",
+    "instructor": "שם מלא 10",
+    "capacity": 35
   },
   {
     "id": 11,
     "name": "Python",
-    "description": "High-level Programming Language for General-purpose Programming"
+    "description": "High-level Programming Language for General-purpose Programming",
+    "instructor": "שם מלא 11",
+    "capacity": 40
   },
   {
     "id": 12,
     "name": "Django",
-    "description": "Python Web Framework for Rapid Development"
+    "description": "Python Web Framework for Rapid Development",
+    "instructor": "שם מלא 12",
+    "capacity": 45
   },
   {
     "id": 13,
     "name": "Flask",
-    "description": "Lightweight Python Web Framework"
+    "description": "Lightweight Python Web Framework",
+    "instructor": "שם מלא 13",
+    "capacity": 20
   },
   {
     "id": 14,
     "name": "Java",
-    "description": "Object-oriented Programming Language"
+    "description": "Object-oriented Programming Language",
+    "instructor": "שם מלא 14",
+    "capacity": 25
   },
   {
     "id": 15,
     "name": "Spring Boot",
-    "description": "Java-based Framework for Building Web Applications"
+    "description": "Java-based Framework for Building Web Applications",
+    "instructor": "שם מלא 15",
+    "capacity": 30
   },
   {
     "id": 16,
     "name": "C#",
-    "description": "Object-oriented Programming Language Developed by Microsoft"
+    "description": "Object-oriented Programming Language Developed by Microsoft",
+    "instructor": "שם מלא 16",
+    "capacity": 35
   },
   {
     "id": 17,
     "name": ".NET",
-    "description": "Framework for Building Windows Applications and Web Services"
+    "description": "Framework for Building Windows Applications and Web Services",
+    "instructor": "שם מלא 17",
+    "capacity": 40
   },
   {
     "id": 18,
     "name": "Ruby",
-    "description": "Dynamic, Object-oriented Programming Language"
+    "description": "Dynamic, Object-oriented Programming Language",
+    "instructor": "שם מלא 18",
+    "capacity": 45
   },
   {
     "id": 19,
     "name": "Ruby on Rails",
-    "description": "Web Application Framework for Ruby"
+    "description": "Web Application Framework for Ruby",
+    "instructor": "שם מלא 19",
+    "capacity": 20
   },
   {
     "id": 20,
     "name": "PHP",
-    "description": "Server-side Scripting Language for Web Development"
+    "description": "Server-side Scripting Language for Web Development",
+    "instructor": "שם מלא 20",
+    "capacity": 25
   },
   {
     "id": 21,
     "name": "Laravel",
-    "description": "PHP Web Framework for Building Web Applications"
+    "description": "PHP Web Framework for Building Web Applications",
+    "instructor": "שם מלא 21",
+    "capacity": 30
   },
   {
     "id": 22,
     "name": "C++",
-    "description": "General-purpose Programming Language with Object-oriented Features"
+    "description": "General-purpose Programming Language with Object-oriented Features",
+    "instructor": "שם מלא 22",
+    "capacity": 35
   },
   {
     "id": 23,
     "name": "C",
-    "description": "General-purpose Programming Language"
+    "description": "General-purpose Programming Language",
+    "instructor": "שם מלא 23",
+    "capacity": 40
   },
   {
     "id": 24,
     "name": "Go",
-    "description": "Statically typed Programming Language Developed by Google"
+    "description": "Statically typed Programming Language Developed by Google",
+    "instructor": "שם מלא 24",
+    "capacity": 45
   },
   {
     "id": 25,
     "name": "Rust",
-    "description": "Systems Programming Language Focused on Safety and Performance"
+    "description": "Systems Programming Language Focused on Safety and Performance",
+    "instructor": "שם מלא 25",
+    "capacity": 20
   },
   {
     "id": 26,
     "name": "Kotlin",
-    "description": "Statically typed Programming Language for JVM and Android Development"
+    "description": "Statically typed Programming Language for JVM and Android Development",
+    "instructor": "שם מלא 26",
+    "capacity": 25
   },
   {
     "id": 27,
     "name": "Swift",
-    "description": "Programming Language for iOS and macOS Development"
+    "description": "Programming Language for iOS and macOS Development",
+    "instructor": "שם מלא 27",
+    "capacity": 30
   },
   {
     "id": 28,
     "name": "Objective-C",
-    "description": "Object-oriented Programming Language for macOS and iOS Development"
+    "description": "Object-oriented Programming Language for macOS and iOS Development",
+    "instructor": "שם מלא 28",
+    "capacity": 35
   },
   {
     "id": 29,
     "name": "SQL",
-    "description": "Structured Query Language for Managing Relational Databases"
+    "description": "Structured Query Language for Managing Relational Databases",
+    "instructor": "שם מלא 29",
+    "capacity": 40
   },
   {
     "id": 30,
     "name": "NoSQL",
-    "description": "Non-relational Database Management System"
+    "description": "Non-relational Database Management System",
+    "instructor": "שם מלא 30",
+    "capacity": 45
   },
   {
     "id": 31,
     "name": "GraphQL",
-    "description": "Query Language for APIs"
+    "description": "Query Language for APIs",
+    "instructor": "שם מלא 31",
+    "capacity": 20
   },
   {
     "id": 32,
     "name": "REST",
-    "description": "Architectural Style for Designing Networked Applications"
+    "description": "Architectural Style for Designing Networked Applications",
+    "instructor": "שם מלא 32",
+    "capacity": 25
   },
   {
     "id": 33,
     "name": "Docker",
-    "description": "Platform for Developing, Shipping, and Running Applications in Containers"
+    "description": "Platform for Developing, Shipping, and Running Applications in Containers",
+    "instructor": "שם מלא 33",
+    "capacity": 30
   },
   {
     "id": 34,
     "name": "Kubernetes",
-    "description": "Open-source System for Automating Deployment, Scaling, and Management of Containerized Applications"
+    "description": "Open-source System for Automating Deployment, Scaling, and Management of Containerized Applications",
+    "instructor": "שם מלא 34",
+    "capacity": 35
   },
   {
     "id": 35,
     "name": "AWS",
-    "description": "Amazon Web Services - Cloud Computing Platform"
+    "description": "Amazon Web Services - Cloud Computing Platform",
+    "instructor": "שם מלא 35",
+    "capacity": 40
   },
   {
     "id": 36,
     "name": "Azure",
-    "description": "Microsoft Azure - Cloud Computing Platform"
+    "description": "Microsoft Azure - Cloud Computing Platform",
+    "instructor": "שם מלא 36",
+    "capacity": 45
   },
   {
     "id": 37,
     "name": "Google Cloud",
-    "description": "Google Cloud Platform - Cloud Computing Services"
+    "description": "Google Cloud Platform - Cloud Computing Services",
+    "instructor": "שם מלא 37",
+    "capacity": 20
   },
   {
     "id": 38,
     "name": "Machine Learning",
-    "description": "Field of Artificial Intelligence that Focuses on Building Systems that Learn from Data"
+    "description": "Field of Artificial Intelligence that Focuses on Building Systems that Learn from Data",
+    "instructor": "שם מלא 38",
+    "capacity": 25
   },
   {
     "id": 39,
     "name": "Deep Learning",
-    "description": "Subset of Machine Learning that Uses Neural Networks to Model and Solve Complex Problems"
+    "description": "Subset of Machine Learning that Uses Neural Networks to Model and Solve Complex Problems",
+    "instructor": "שם מלא 39",
+    "capacity": 30
   },
   {
     "id": 40,
     "name": "Artificial Intelligence",
-    "description": "Field of Computer Science that Focuses on Creating Intelligent Machines that Can Perform Tasks that Typically Require Human Intelligence"
+    "description": "Field of Computer Science that Focuses on Creating Intelligent Machines that Can Perform Tasks that Typically Require Human Intelligence",
+    "instructor": "שם מלא 40",
+    "capacity": 35
+  },
+  {
+    "id": 41,
+    "name": "ר",
+    "description": "רר",
+    "instructor": "שם מלא 41",
+    "capacity": 40
   }
 ]
