@@ -22,7 +22,7 @@ async function getCourseById(id) {
   }
 }
 
-async function createCourse({ name, description }) {
+async function createCourse({ name, description, instructor, capacity }) {
   try {
     if (!name || name.trim().length === 0) {
       throw new ValidationError('Name is required');
@@ -40,7 +40,7 @@ async function createCourse({ name, description }) {
   }
 }
 
-async function updateCourse(id, { name, description }) {
+async function updateCourse(id, { name, description, instructor, capacity }) {
   try {
     const course = await courseData.getById(id);
     if (!course) {

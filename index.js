@@ -3,11 +3,25 @@
 
 require('dotenv').config();
 const express = require('express');
+const cors = require('cors');
 const app = express();
 
 // ======================================
 // מידלוור גלובלי
 // ======================================
+
+// CORS — חייב לרוץ *לפני* האימות, כדי שגם תגובת 401 תכלול כותרות CORS
+// וגם כדי שבקשת ה-preflight (OPTIONS) לא תיחסם ע"י הדפדפן
+const corsOptions = {
+  origin: 'http://localhost:5173',
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'auth-key']
+};
+app.use(cors(corsOptions));
+
+// מענה מפורש ל-preflight בכל נתיב (Express 5 לא תומך ב-'*' כתבנית נתיב)
+app.options(/.*/, cors(corsOptions));
+
 app.use(express.json()); // פיענוח JSON מגוף הבקשה
 
 // מידלוור אימות — רץ על כל בקשה לפני שהיא מגיעה ל-Router

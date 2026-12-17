@@ -5,6 +5,12 @@
 const AUTH_KEY = process.env.AUTH_KEY ;
 
 function authMiddleware(req, res, next) {
+  // בקשת preflight (OPTIONS) נשלחת ע"י הדפדפן בלי כותרות מותאמות,
+  // לכן אסור לדרוש בה auth-key — רק לאשר שה-origin והמתודות מותרות
+  if (req.method === 'OPTIONS') {
+    return next();
+  }
+
   console.log('🔐 [auth-middleware] נכנסתי! בודק auth-key...');
 
   const authHeader = req.headers['auth-key'];
